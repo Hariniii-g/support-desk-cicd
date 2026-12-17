@@ -107,3 +107,67 @@ This project is licensed under the [MIT License](LICENSE).
 ---
 
 Thank you for checking out the Support Desk MERN App! If you have any questions or suggestions, feel free to [open an issue](https://github.com/mvaibhav77/support-desk-react/issues). Happy coding!
+
+## CI/CD Implementation
+
+This project implements a Continuous Integration and Continuous Deployment (CI/CD) workflow for a MERN stack Support Desk application.
+
+### CI/CD Tools Used
+
+- **Visual Studio Code:** Application development and code modification.
+- **Git:** Version control and source code management.
+- **GitHub:** Central repository for application source code.
+- **GitHub Actions:** Automated testing and continuous integration.
+- **Render:** Cloud hosting and application deployment.
+- **MongoDB Atlas:** Cloud database for storing application data.
+
+### CI/CD Workflow
+
+The implementation follows this workflow:
+
+1. Develop and modify application code in Visual Studio Code.
+2. Track changes using Git.
+3. Commit and push the updated code to GitHub.
+4. GitHub Actions automatically executes the configured CI workflow.
+5. Automated tests validate the application.
+6. Render builds and deploys the updated application.
+7. MongoDB Atlas provides persistent cloud database storage.
+8. Verify the deployed application through the live website.
+
+### Automated Testing
+
+GitHub Actions is configured to install project dependencies and execute automated tests whenever the configured workflow events occur.
+
+This helps identify potential issues before deployment.
+
+### Deployment Configuration
+
+The application is deployed using Render.
+
+**Build Command:**
+```bash
+npm ci && npm ci --prefix client && npm run build --prefix client
+```
+
+**Start Command:**
+```bash
+npm start
+```
+
+### Environment Variables
+
+The application uses environment variables for configuration and secure database connectivity.
+
+- `MONGO_URI` – MongoDB Atlas connection string.
+- `JWT_SECRET` – Secret used for JWT authentication.
+- `NODE_ENV` – Application execution environment.
+
+Sensitive credentials are configured through Render Environment Variables and are not committed to GitHub.
+
+### Live Application
+
+https://support-desk-cicd.onrender.com
+
+### Repository
+
+https://github.com/Hariniii-g/support-desk-cicd
